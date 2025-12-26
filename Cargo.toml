@@ -2,6 +2,10 @@
 name = "ft-transfer-benchmark"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+repository = "https://github.com/frol/near-ft-transfer-service-benchmark"
+keywords = ["near", "benchmark", "ft", "transfer"]
+categories = ["command-line-utilities", "development-tools::profiling"]
 
 [dependencies]
 futures = "0.3.31"

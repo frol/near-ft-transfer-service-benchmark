@@ -1,4 +1,4 @@
-use tokio::time::Duration;
+use futures::StreamExt;
 
 #[tokio::main]
 async fn main() {
@@ -10,7 +10,6 @@ async fn main() {
 
     let start = std::time::Instant::now();
 
-    use futures::StreamExt;
     let handles = futures::stream::iter((0..1000).into_iter())
         .map(async |i| {
             let i = i.clone();
@@ -66,20 +65,20 @@ async fn main() {
     // dbg!(start.elapsed());
 
     /*
-    for i in 0..50 {
-        // Wait for balance to update (up to 5 seconds)
-        let user_id = ctx.user1.id();
-        let final_balance = wait_for_balance(
-            &ctx.ft_contract,
-            &format!("user-{i}.{user_id}").parse().unwrap(),
-            "10",
-            Duration::from_secs(5),
-        )
-        .await?;
-        assert_eq!(final_balance, "10");
-    }
+        for i in 0..50 {
+            // Wait for balance to update (up to 5 seconds)
+            let user_id = ctx.user1.id();
+            let final_balance = wait_for_balance(
+                &ctx.ft_contract,
+                &format!("user-{i}.{user_id}").parse().unwrap(),
+                "10",
+                Duration::from_secs(5),
+            )
+            .await?;
+            assert_eq!(final_balance, "10");
+        }
 
-    dbg!(start.elapsed());
-    Ok(())
-*/
+        dbg!(start.elapsed());
+        Ok(())
+    */
 }
